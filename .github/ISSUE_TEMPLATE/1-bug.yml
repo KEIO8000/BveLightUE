@@ -25,7 +25,7 @@ body:
     attributes:
       label: BveLightUE のバージョン
       description: 配布物の zip の名前、または USER_GUIDE.md の冒頭に書かれた版
-      placeholder: 例 0.2.2
+      placeholder: 例 0.2.3
     validations:
       required: true
 

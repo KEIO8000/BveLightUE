@@ -2,7 +2,7 @@
 
 ベータ版のため、この文書の内容と動作は予告なく変更されることがあります。
 
-対象: 「BVE Trainsim 6 用 Unreal Engine 描画アドオン（仮）」（以下 BveLightUE）、バージョン 0.2.2。
+対象: 「BVE Trainsim 6 用 Unreal Engine 描画アドオン（仮）」（以下 BveLightUE）、バージョン 0.2.3。
 
 ## 1. はじめに
 
@@ -574,6 +574,7 @@ BVE のタイトルバーを見ます（`[Render] ShowModeInTitle=1` のとき�
 - [BETA_NOTES.md](BETA_NOTES.md)（ベータ版の注意）
 - [DATA_HANDLING.md](DATA_HANDLING.md)（データの取り扱い）
 - [EULA.md](EULA.md)（利用許諾）
+- [ROUTE_AUTHOR_SPEC.md](ROUTE_AUTHOR_SPEC.md)（路線制作者向け仕様書）
 
 ---
 

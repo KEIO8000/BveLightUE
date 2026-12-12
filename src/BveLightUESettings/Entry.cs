@@ -15,9 +15,9 @@ using System.Threading;
 using System.Windows.Forms;
 
 // version of the release; d3d9.dll has the same in kProductVersion (src\BveLightUE\src\common.h)
-[assembly: System.Reflection.AssemblyVersion("0.2.2.0")]
-[assembly: System.Reflection.AssemblyFileVersion("0.2.2.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("0.2.2")]
+[assembly: System.Reflection.AssemblyVersion("0.2.3.0")]
+[assembly: System.Reflection.AssemblyFileVersion("0.2.3.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("0.2.3")]
 [assembly: System.Reflection.AssemblyProduct("BveLightUE")]
 
 namespace BveLightUESettings

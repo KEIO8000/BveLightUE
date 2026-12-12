@@ -3,7 +3,7 @@
 **BVE Trainsim 6 用 Unreal Engine 描画アドオン（仮）**
 
 > [!WARNING]
-> これはベータ版（0.2.2）です。不具合が残っています。
+> これはベータ版（0.2.3）です。不具合が残っています。
 > 機能、設定、シナリオに書く設定の書式、文書の内容は、**予告なく変更されることがあります**。
 > 詳しくは [ベータ版の注意・既知の問題](docs/BETA_NOTES.md) を読んでください。
 
@@ -15,7 +15,7 @@ BveLightUE は、BVE Trainsim 6 の景色を Unreal Engine 5 で描き直して�
 
 ## ダウンロード
 
-利用者向けのファイルは、このリポジトリの [Releases](https://github.com/KEIO8000/BveLightUE/releases) から取ってください（`BveLightUE-0.2.2.zip`）。
+利用者向けのファイルは、このリポジトリの [Releases](https://github.com/KEIO8000/BveLightUE/releases) から取ってください（`BveLightUE-0.2.3.zip`）。
 ソースコードからビルドする必要はありません。
 
 ## かんたんな使い方
@@ -49,6 +49,7 @@ BveLightUE は、BVE Trainsim 6 の景色を Unreal Engine 5 で描き直して�
 | 文書 | 内容 |
 |---|---|
 | [操作説明書](docs/USER_GUIDE.md) | プレイヤー向け。インストール、設定画面、キー操作、困ったとき |
+| [路線制作者向け仕様書](docs/ROUTE_AUTHOR_SPEC.md) | 路線・シナリオの作者向け。シナリオに書く設定、路線ごとの設定ファイル、光と質感のルール |
 | [ベータ版の注意・既知の問題](docs/BETA_NOTES.md) | ベータ版の注意、入っていないもの、既知の問題、不具合の報告 |
 | [変更履歴](docs/CHANGELOG.md) | 版ごとの変更 |
 | [利用許諾（EULA）](docs/EULA.md) | 配布物を使う条件 |
