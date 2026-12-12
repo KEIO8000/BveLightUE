@@ -1,0 +1,18 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "BveDLSS",
+	"Description": "NVIDIA DLSS super resolution through NVIDIA Streamline, from DLLs the user installed (docs/DLSS.md). No NVIDIA DLL ships with it; only the Streamline headers (MIT licence) are part of it.",
+	"Category": "Rendering",
+	"CanContainContent": false,
+	"EnabledByDefault": true,
+	"Modules": [
+		{
+			"Name": "BveDLSS",
+			"Type": "Runtime",
+			"LoadingPhase": "PostConfigInit",
+			"PlatformAllowList": [ "Win64" ]
+		}
+	]
+}

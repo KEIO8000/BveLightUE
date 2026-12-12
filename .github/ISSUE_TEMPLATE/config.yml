@@ -1,0 +1,9 @@
+# 白紙の Issue は作れないようにして、下のテンプレートのどれかを選んでもらう
+blank_issues_enabled: false
+contact_links:
+  - name: 使い方の説明書（USER_GUIDE）
+    url: https://github.com/KEIO8000/BveLightUE/blob/main/docs/USER_GUIDE.md
+    about: 報告の前に、7 章「困ったとき」をご覧ください。入れ方、設定、ログの場所が書いてあります。
+  - name: ベータ版の注意（BETA_NOTES）
+    url: https://github.com/KEIO8000/BveLightUE/blob/main/docs/BETA_NOTES.md
+    about: 分かっている制限と、まだ直していない問題の一覧です。

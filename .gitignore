@@ -1,0 +1,23 @@
+# build output
+/src/BveLightUE/build/
+# Unreal Engine: generated, cached, local or third-party
+/ue5/BveLightUE/Binaries/
+/ue5/BveLightUE/Build/
+/ue5/BveLightUE/Intermediate/
+/ue5/BveLightUE/Saved/
+/ue5/BveLightUE/DerivedDataCache/
+/ue5/BveLightUE/Plugins/*
+!/ue5/BveLightUE/Plugins/BveDLSS/
+/ue5/BveLightUE/Plugins/BveDLSS/Binaries/
+/ue5/BveLightUE/Plugins/BveDLSS/Intermediate/
+/ue5/BveLightUE/Content/Developers/
+/ue5/BveLightUE/Content/BVE/Import/
+/ue5/BveLightUE/Content/BVE/Maps/
+# editor and OS clutter
+.vs/
+*.sln
+*.suo
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini

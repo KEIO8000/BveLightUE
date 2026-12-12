@@ -1,0 +1,88 @@
+name: 重い・カクつく
+description: fps が低い、ときどき引っかかる、起動や切り替えに時間がかかるなど、速さの問題
+title: "[速度] "
+labels: ["performance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        報告ありがとうございます。fps は、BVE の画面の右下に出る数字（Frame-rate）を書いてください。
+        **ログには、Windows のユーザー名やフォルダ名が写ることがあります。送る前に消してください。**
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 確認
+      options:
+        - label: 同じ内容の Issue がないか探しました
+          required: true
+        - label: USER_GUIDE.md の 7 章「重い」の設定（画質、拡大）を試しました
+          required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: BveLightUE のバージョン
+      placeholder: 例 0.2.2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: どんな重さか
+      options:
+        - ずっと fps が低い
+        - ときどき止まる・引っかかる
+        - 起動や UE の絵が出るまでが長い
+        - 設定の切り替えや全画面の切り替えで止まる
+        - その他
+    validations:
+      required: true
+
+  - type: textarea
+    id: numbers
+    attributes:
+      label: fps
+      description: BveLightUE ありと、F9 で元の DX9 の表示にしたとき（または d3d9.dll を外したとき）の fps。場所によって違えば、その場所も
+      placeholder: |
+        BveLightUE あり: 停車中 60 fps、走行中 30 fps
+        DX9 の表示: 停車中 120 fps、走行中 80 fps
+        場所: 〇〇線 〇〇駅付近
+    validations:
+      required: true
+
+  - type: textarea
+    id: display
+    attributes:
+      label: 表示と設定
+      value: |
+        - 画面の大きさ・表示の仕方: （例 2560x1440、枠なし全画面 / 窓）
+        - 画質（Quality）: （例 epic（既定））
+        - 拡大: （例 DLSS quality / FSR / なし）
+        - フレーム生成: （例 なし / DLSS 2x / FSR 2x）
+        - BVE の描画距離: （例 1200 m）
+    validations:
+      required: true
+
+  - type: textarea
+    id: pc
+    attributes:
+      label: パソコン
+      value: |
+        - Windows: （例 Windows 11 24H2）
+        - グラフィックカード: （例 GeForce RTX 4070）
+        - ドライバーの版: （例 581.xx）
+        - CPU / メモリ: （例 Core i7-12700 / 32 GB）
+        - ノートパソコンか: （はい / いいえ。GPU が 2 つあるか）
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: ログ
+      description: |
+        重かったときのログ `BveLightUELogs\BveLightUE_native_日付-時刻.log` をドラッグして添えてください。**送る前にユーザー名やフォルダ名を消してください。**
+    validations:
+      required: true

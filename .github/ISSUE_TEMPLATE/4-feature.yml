@@ -1,0 +1,41 @@
+name: 要望・提案
+description: 新しい機能、設定、見た目の改善などの提案
+title: "[要望] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提案ありがとうございます。すべてに対応できるとは限りませんが、今後の参考にします。
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 確認
+      options:
+        - label: 同じ内容の Issue がないか探しました
+          required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: ほしいもの
+      description: どんな機能や変更がほしいか
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: 理由・困っていること
+      description: いま何ができなくて困っているか、どんな場面で使いたいか
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: 参考になるもの（あれば）
+      description: 実際の写真や動画、ほかのソフトの例など。画像はドラッグして添えられます
+    validations:
+      required: false

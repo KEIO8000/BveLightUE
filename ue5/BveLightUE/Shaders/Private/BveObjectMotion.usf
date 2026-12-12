@@ -1,0 +1,43 @@
+// Object motion for frame generation on the BVE side (docs/FRAMEGEN.md, blformat.h ImageCamera::motionFromSeq).
+//
+// For every pixel of the output (the window's size): what the pixel's motion on the screen since the
+// previous frame has beyond the camera's. The engine's velocity texture holds the whole screen motion of
+// what moved by itself (other trains: whatever the engine draws a velocity for) and
+// nothing elsewhere; the camera's part of it is the reprojection of the same pixel with the two cameras,
+// which is what the BVE side computes for every pixel anyway - so it is taken off here, and standing
+// scenery comes out as exactly 0.
+//
+// Out: [0,1] screen units (x right, y down), "where it was minus where it is" - the BVE side's convention.
+#include "/Engine/Private/Common.ush"
+
+Texture2D SceneDepthTexture;
+Texture2D SceneVelocityTexture;
+int2 SourceMin;       // the view's rectangle in the two scene textures (the render resolution)
+int2 SourceSize;
+float2 OutputInvSize;
+
+void MainPS(float4 SvPosition : SV_POSITION, out float2 OutMotion : SV_Target0)
+{
+	// The source pixel under this output pixel: the same one the point-sampled copy of the depth takes
+	// (FBveLink::RT_CaptureDepth), so depth and motion of an output pixel belong together.
+	const int2 Source = min(int2(SvPosition.xy * OutputInvSize * float2(SourceSize)), SourceSize - 1);
+	const float4 Encoded = SceneVelocityTexture.Load(int3(SourceMin + Source, 0));
+	OutMotion = 0.0;
+	if (Encoded.x > 0.0)  // 0 = nothing drew a velocity here
+	{
+		const float DeviceZ = SceneDepthTexture.Load(int3(SourceMin + Source, 0)).r;
+		// screen position of the source pixel's centre: x right, y up, -1..1 over the view
+		const float2 Uv = (float2(Source) + 0.5) / float2(SourceSize);
+		const float2 ScreenPos = float2(Uv.x * 2.0 - 1.0, 1.0 - Uv.y * 2.0);
+		// both as the engine has them: this screen position minus the previous one
+		const float2 Whole = DecodeVelocityFromTexture(Encoded).xy;
+		const float4 PrevClip = mul(float4(ScreenPos, DeviceZ, 1.0), View.ClipToPrevClip);
+		if (PrevClip.w > 1e-6)  // (the BVE side's camera part has the same test)
+		{
+			const float2 Camera = ScreenPos - PrevClip.xy / PrevClip.w;
+			const float2 Object = Whole - Camera;
+			// screen (y up, 2 units across) to UV (y down, 1 unit across), and the other way round in time
+			OutMotion = float2(-0.5 * Object.x, 0.5 * Object.y);
+		}
+	}
+}

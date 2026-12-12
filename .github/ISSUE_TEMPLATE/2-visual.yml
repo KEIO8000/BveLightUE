@@ -1,0 +1,112 @@
+name: 見た目の問題
+description: 物が消える・ちらつく、明るさや色がおかしい、影や光がおかしいなど、絵の問題
+title: "[見た目] "
+labels: ["visual"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        報告ありがとうございます。**同じ場所の UE の絵と、F9 で切り替えた元の DX9 の絵**を 1 枚ずつ添えていただくと、原因を最も早く探せます。
+        **画像やログには、Windows のユーザー名やフォルダ名が写ることがあります。送る前に消してください。**
+        路線・車両のデータそのものは添付しないでください。
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 確認
+      options:
+        - label: 同じ内容の Issue がないか探しました
+          required: true
+        - label: BETA_NOTES.md の「既知の問題」に載っていないことを確かめました
+          required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: BveLightUE のバージョン
+      placeholder: 例 0.2.2
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: どう見えるか
+      description: 何がどうおかしいか。止まっていても起きるか、走っているときだけか
+    validations:
+      required: true
+
+  - type: textarea
+    id: where
+    attributes:
+      label: 場所
+      description: 路線・シナリオの名前と版、駅や距離程（BVE のツールの「時刻と位置」に出る位置）、時刻
+      placeholder: 例 〇〇線 Ver.1.2、〇〇駅の手前（12,340 m 付近）、13:50
+    validations:
+      required: true
+
+  - type: textarea
+    id: shots
+    attributes:
+      label: 画像
+      description: |
+        UE の絵と、F9 で切り替えた元の DX9 の絵（同じ場所）をドラッグして添えてください。動きの問題（ちらつきなど）は短い動画が助かります
+    validations:
+      required: true
+
+  - type: dropdown
+    id: look
+    attributes:
+      label: 見た目の設定（Look）
+      options:
+        - real（既定）
+        - bve
+        - 分からない
+    validations:
+      required: true
+
+  - type: dropdown
+    id: upscale
+    attributes:
+      label: 拡大・フレーム生成
+      description: 設定画面の「UE5」タブ、または bvelightue.ini の Dlss / Fsr / FrameGen
+      multiple: true
+      options:
+        - 使っていない（既定のまま）
+        - DLSS の拡大
+        - FSR の拡大
+        - DLSS のフレーム生成
+        - FSR のフレーム生成
+        - 分からない
+    validations:
+      required: true
+
+  - type: textarea
+    id: pc
+    attributes:
+      label: パソコン
+      value: |
+        - グラフィックカード: （例 GeForce RTX 4070）
+        - ドライバーの版: （例 581.xx）
+        - 画面の大きさ・表示の仕方: （例 2560x1440、枠なし全画面）
+    validations:
+      required: true
+
+  - type: textarea
+    id: settings
+    attributes:
+      label: 設定
+      description: |
+        `bvelightue.ini` を変えていなければ「既定のまま」。変えたときは、変えた行を貼ってください（Weather、Sky、Quality など）
+      render: ini
+    validations:
+      required: false
+
+  - type: textarea
+    id: log
+    attributes:
+      label: ログ（あれば）
+      description: |
+        `BveLightUELogs\BveLightUE_native_日付-時刻.log` をドラッグして添えてください。**送る前にユーザー名やフォルダ名を消してください。**
+    validations:
+      required: false

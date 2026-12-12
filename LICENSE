@@ -1,0 +1,40 @@
+MIT License
+
+Copyright (c) 2026 KEIO8000
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Scope of this license / このライセンスの範囲
+
+This license covers only the code, documents and assets made for this project,
+including the materials and the material parameter collection in
+ue5/BveLightUE/Content/BVE/Materials (made by tools/ue5/create_materials.py and
+tools/ue5/create_rain.py). It
+does not cover Unreal Engine, NVIDIA DLSS or any other third-party software, nor
+the engine assets that those materials refer to (they are not in this repository).
+Third-party files that this repository contains (the NVIDIA Streamline headers)
+stay under their own licenses; docs/THIRD_PARTY_NOTICES.md lists them with their
+paths, owners and terms.
+
+このライセンスは、このプロジェクトのために作ったコード、文書、アセットだけに適用されます。アセットには、
+ue5/BveLightUE/Content/BVE/Materials のマテリアルとマテリアル パラメーター コレクション（tools/ue5/create_materials.py と tools/ue5/create_rain.py で作成）を含みます。
+Unreal Engine、NVIDIA DLSS などの第三者のソフトウェアと、これらのマテリアルが参照するエンジンのアセット（このリポジトリには含まれません）には適用されません。このリポジトリに含まれる第三者のファイル
+（NVIDIA Streamline のヘッダー）はそれぞれのライセンスに従います。場所・権利者・条件は docs/THIRD_PARTY_NOTICES.md にあります。

@@ -1,0 +1,124 @@
+name: 不具合の報告
+description: 起動しない、落ちる、止まる、操作が効かないなど、動作の問題
+title: "[不具合] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        報告ありがとうございます。分かる範囲でかまいません。
+        **ログや画像には、Windows のユーザー名やフォルダ名が写ることがあります。送る前に消してください。**
+        路線・車両のデータそのものは添付しないでください。BVE の作者や、路線・車両の作者には問い合わせないでください。
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 確認
+      options:
+        - label: 同じ内容の Issue がないか探しました
+          required: true
+        - label: BETA_NOTES.md の「既知の問題」に載っていないことを確かめました
+          required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: BveLightUE のバージョン
+      description: 配布物の zip の名前、または USER_GUIDE.md の冒頭に書かれた版
+      placeholder: 例 0.2.2
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 起きたこと
+      description: 何が起きたか。エラーの窓が出たときは、その文言をそのまま書いてください
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現の手順
+      description: どうすると起きるか。毎回起きるか、ときどきか
+      placeholder: |
+        1. BVE を起動する
+        2. シナリオ「〇〇」を開く
+        3. 〇〇駅を発車して 1 分ほどで止まる
+        頻度: 毎回 / 3 回に 1 回 など
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 本来どうなるはずか
+    validations:
+      required: false
+
+  - type: dropdown
+    id: dx9
+    attributes:
+      label: F9 で元の DX9 の表示にしたとき、または d3d9.dll を外したとき
+      description: BVE そのものの問題か、BveLightUE の問題かを分けるために使います
+      options:
+        - 試していない
+        - DX9 の表示（または d3d9.dll なし）では起きない
+        - DX9 の表示（または d3d9.dll なし）でも起きる
+    validations:
+      required: true
+
+  - type: input
+    id: scenario
+    attributes:
+      label: 路線・シナリオ
+      description: 公開されている路線データなら名前と版。特定の路線だけで起きるか
+      placeholder: 例 〇〇線 Ver.1.2、すべての路線で起きる など
+    validations:
+      required: false
+
+  - type: textarea
+    id: pc
+    attributes:
+      label: パソコン
+      description: 分かる範囲で
+      value: |
+        - Windows: （例 Windows 11 24H2）
+        - グラフィックカード: （例 GeForce RTX 4070）
+        - ドライバーの版: （例 581.xx）
+        - CPU / メモリ: （例 Core i7-12700 / 32 GB）
+        - BVE Trainsim 6 の版: （例 6.0.xxxx）
+        - BVE の置き場所:
+        - NVIDIA DLSS を入れているか: （はい / いいえ）
+    validations:
+      required: true
+
+  - type: textarea
+    id: settings
+    attributes:
+      label: 設定
+      description: |
+        `bvelightue.ini` を変えていなければ「既定のまま」。変えたときは、変えた行か `[UE]` と `[Render]` の部分を貼ってください
+      render: ini
+    validations:
+      required: false
+
+  - type: textarea
+    id: log
+    attributes:
+      label: ログ
+      description: |
+        問題が起きたときのログ `BveLightUELogs\BveLightUE_native_日付-時刻.log` を、この欄にファイルごとドラッグして添えてください。
+        BVE のフォルダに書き込めないときは `%LOCALAPPDATA%\BveLightUE\BveLightUELogs\` にあります。
+        **送る前にユーザー名やフォルダ名を消してください。**
+    validations:
+      required: true
+
+  - type: textarea
+    id: shots
+    attributes:
+      label: 画像・動画（あれば）
+      description: 画面の写真や動画をドラッグして添えられます
+    validations:
+      required: false

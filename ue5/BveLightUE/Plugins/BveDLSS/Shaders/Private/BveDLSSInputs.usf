@@ -1,0 +1,63 @@
+// BveDLSS (docs/DLSS.md): the inputs of DLSS in textures of our own, and a plain scale for frames that
+// DLSS cannot take (BveDLSSModule.cpp).
+#include "/Engine/Private/Common.ush"
+
+Texture2D SceneColor;
+Texture2D SceneDepth;
+Texture2D SceneVelocity;
+int2 ColorOffset;
+int2 DepthOffset;
+int2 VelocityOffset;
+int2 VelocityMax;
+int2 InputSize;
+RWTexture2D<float4> OutColor;
+RWTexture2D<float> OutDepth;
+RWTexture2D<float2> OutMotion;
+
+// Colour and depth as they are; motion as DLSS wants it: the UV of where this pixel was in the
+// previous frame minus its UV now (Streamline's mvecScale 1). The engine's velocity texture holds the
+// motion of moving objects only (0 elsewhere: TSR works out the camera's part from the depth, as here).
+[numthreads(8, 8, 1)]
+void InputsCS(uint2 Id : SV_DispatchThreadID)
+{
+	if (any(int2(Id) >= InputSize))
+	{
+		return;
+	}
+	OutColor[Id] = SceneColor.Load(int3(ColorOffset + int2(Id), 0));
+	const float DeviceZ = SceneDepth.Load(int3(DepthOffset + int2(Id), 0)).r;
+	OutDepth[Id] = DeviceZ;
+
+	// screen position of the pixel centre: x right, y up, -1..1 over the view
+	const float2 Uv = (float2(Id) + 0.5) / float2(InputSize);
+	const float2 ScreenPos = float2(Uv.x * 2.0 - 1.0, 1.0 - Uv.y * 2.0);
+	const float4 Encoded = SceneVelocity.Load(int3(min(VelocityOffset + int2(Id), VelocityMax), 0));
+	float2 Velocity;  // this screen position minus the previous one (the engine's convention)
+	if (Encoded.x > 0.0)
+	{
+		Velocity = DecodeVelocityFromTexture(Encoded).xy;
+	}
+	else
+	{
+		const float4 PrevClip = mul(float4(ScreenPos, DeviceZ, 1.0), View.ClipToPrevClip);
+		Velocity = ScreenPos - PrevClip.xy / PrevClip.w;
+	}
+	// screen (y up, 2 units across) to UV (y down, 1 unit across), and the other way round in time
+	OutMotion[Id] = float2(-0.5 * Velocity.x, 0.5 * Velocity.y);
+}
+
+SamplerState LinearSampler;
+float2 ColorUvMin;
+float2 ColorUvSize;
+int2 OutputSize;
+
+[numthreads(8, 8, 1)]
+void ScaleCS(uint2 Id : SV_DispatchThreadID)
+{
+	if (any(int2(Id) >= OutputSize))
+	{
+		return;
+	}
+	const float2 Uv = ColorUvMin + (float2(Id) + 0.5) / float2(OutputSize) * ColorUvSize;
+	OutColor[Id] = SceneColor.SampleLevel(LinearSampler, Uv, 0);
+}
