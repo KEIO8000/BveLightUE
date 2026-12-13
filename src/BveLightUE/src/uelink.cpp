@@ -1536,6 +1536,9 @@ void UeLink::prepareTexture(TexJob& job, TexDone& done) {
         ++h.mips;
         w = nw, hh = nh;
     });
+    // the header went into the record before the levels (put above): write it again now that its level count and
+    // alpha class are known. The application drops a texture whose header says 0 levels (ABveSceneActor::AddTexture).
+    memcpy(rec.data(), &h, sizeof h);
     done.alphaClass = h.alphaClass;
     // The looks are kept only where a lamp can be found with them (lamps::dropLooks).
     lamps::dropLooks(done);

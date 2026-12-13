@@ -3,7 +3,7 @@
 **BVE Trainsim 6 用 Unreal Engine 描画アドオン（仮）**
 
 > [!WARNING]
-> これはベータ版（0.2.3）です。不具合が残っています。
+> これはベータ版（0.2.4）です。不具合が残っています。
 > 機能、設定、シナリオに書く設定の書式、文書の内容は、**予告なく変更されることがあります**。
 > 詳しくは [ベータ版の注意・既知の問題](docs/BETA_NOTES.md) を読んでください。
 
@@ -15,7 +15,7 @@ BveLightUE は、BVE Trainsim 6 の景色を Unreal Engine 5 で描き直して�
 
 ## ダウンロード
 
-利用者向けのファイルは、このリポジトリの [Releases](https://github.com/KEIO8000/BveLightUE/releases) から取ってください（`BveLightUE-0.2.3.zip`）。
+利用者向けのファイルは、このリポジトリの [Releases](https://github.com/KEIO8000/BveLightUE/releases) から取ってください（`BveLightUE-0.2.4.zip`）。
 ソースコードからビルドする必要はありません。
 
 ## かんたんな使い方

@@ -14,7 +14,7 @@ namespace bl {
 
 // Version of the release (Semantic Versioning), shown in the log; the settings DLL has the same in its
 // AssemblyInformationalVersion (src\BveLightUESettings\Entry.cs) and the UE application in ProjectVersion.
-constexpr const char* kProductVersion = "0.2.3";
+constexpr const char* kProductVersion = "0.2.4";
 
 struct Config {
     int dumpKey = 0;              // [Phase0] DumpKey (a developer's key: 0 = none, the default)

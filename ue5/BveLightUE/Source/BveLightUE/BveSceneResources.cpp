@@ -146,6 +146,14 @@ void ABveSceneActor::AddTexture(const uint8* Body)
 	const uint8* Pixels = Body + sizeof(blf::Texture) + ((H->nameBytes + 3) & ~3u);
 	if (H->width == 0 || H->height == 0 || H->mips == 0)
 	{
+		// a record without texels is a fault on BVE's side (0.2.0-0.2.3 sent every texture with 0 levels, and the
+		// scene went untextured without a word): said for the first few; the rest show only as a lower textures= in
+		// the link line (it counts the textures made)
+		static int32 Dropped = 0;
+		if (++Dropped <= 5)
+		{
+			UE_LOG(LogBve, Warning, TEXT("texture %u dropped: its record says %ux%u with %u levels (no texels to use)"), H->id, H->width, H->height, H->mips);
+		}
 		return;
 	}
 	UTexture2D* Tex = UTexture2D::CreateTransient(H->width, H->height, PF_B8G8R8A8);

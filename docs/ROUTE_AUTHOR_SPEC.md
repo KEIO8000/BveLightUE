@@ -2,7 +2,7 @@
 
 ベータ版のため、この仕様は予告なく変更されることがあります。
 
-対象: 「BVE Trainsim 6 用 Unreal Engine 描画アドオン（仮）」（製品名 BveLightUE）0.2.3。
+対象: 「BVE Trainsim 6 用 Unreal Engine 描画アドオン（仮）」（製品名 BveLightUE）0.2.4。
 
 ## 1. はじめに
 

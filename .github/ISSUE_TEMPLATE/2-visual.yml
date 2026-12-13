@@ -24,7 +24,7 @@ body:
     id: version
     attributes:
       label: BveLightUE のバージョン
-      placeholder: 例 0.2.3
+      placeholder: 例 0.2.4
     validations:
       required: true
 

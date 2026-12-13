@@ -1,6 +1,6 @@
 # ベータ版の注意・既知の問題
 
-対象: 0.2.3
+対象: 0.2.4
 
 ## ベータ版の注意
 
@@ -55,7 +55,7 @@
 
 - GitHub の Issues（https://github.com/KEIO8000/BveLightUE/issues）に書いてください。
 - BVE の作者や、路線・車両の作者には問い合わせないでください。
-- 書いてほしいこと: 版（0.2.3）、Windows の版、GPU、BVE の版、NVIDIA DLSS を入れているか、起きたことと手順。
+- 書いてほしいこと: 版（0.2.4）、Windows の版、GPU、BVE の版、NVIDIA DLSS を入れているか、起きたことと手順。
 - ログ（BVE のフォルダの `BveLightUELogs`。BVE のフォルダに書き込めないときは `%LOCALAPPDATA%\BveLightUE\BveLightUELogs`）を付けるときは、ファイルの場所に含まれるユーザー名などを消してください（[データの扱い](DATA_HANDLING.md)）。
 - 路線・車両のデータそのものは添付しないでください。
 
