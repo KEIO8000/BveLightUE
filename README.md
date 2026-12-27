@@ -44,6 +44,10 @@ BveLightUE は、BVE Trainsim 6 の景色を Unreal Engine 5 で描き直して�
 - DirectX 12 とレイトレーシング（DXR）に対応した GPU
 - Microsoft Visual C++ 再頒布可能パッケージ（x64、14.50.35719 以上。インストーラは配布物に入っています。上の手順 3）
 
+## 路線制作者の方へ
+
+路線制作者向け仕様書は [こちら](https://bvelightue-docs.keio8000.net/) 又は [こちら](docs/ROUTE_AUTHOR_SPEC.md)
+
 ## 文書
 
 | 文書 | 内容 |
